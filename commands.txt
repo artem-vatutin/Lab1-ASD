@@ -1,0 +1,57 @@
+# 1. Массив (M)
+./dbms --file vault.db --query 'MPUSH planets Mars'
+./dbms --file vault.db --query 'MPUSH planets Venus'
+./dbms --file vault.db --query 'MPUSHIDX planets 1 Earth'
+./dbms --file vault.db --query 'MGET planets 2'
+./dbms --file vault.db --query 'MSET planets 0 Mercury'
+./dbms --file vault.db --query 'MDEL planets 1'
+./dbms --file vault.db --query 'MLEN planets'
+./dbms --file vault.db --query 'PRINT planets'
+
+# 2. Односвязный список (F)
+./dbms --file vault.db --query 'FPUSH week Wed'
+./dbms --file vault.db --query 'FPUSHB week Sat'
+./dbms --file vault.db --query 'FPUSH week Mon'
+./dbms --file vault.db --query 'FPUSHAFTER week Mon Tue'
+./dbms --file vault.db --query 'FPUSHBEFORE week Sat Fri'
+./dbms --file vault.db --query 'FFIND week Wed'
+./dbms --file vault.db --query 'FDELBACK week'
+./dbms --file vault.db --query 'FDELVAL week Tue'
+./dbms --file vault.db --query 'FPRINT week'
+
+# 3. Двусвязный список (L)
+./dbms --file vault.db --query 'LPUSH ports p80'
+./dbms --file vault.db --query 'LPUSHB ports p8080'
+./dbms --file vault.db --query 'LPUSHAFTER ports p80 p443'
+./dbms --file vault.db --query 'LPUSHBEFORE ports p8080 p3000'
+./dbms --file vault.db --query 'LFIND ports p443'
+./dbms --file vault.db --query 'LDELBACK ports'
+./dbms --file vault.db --query 'LDELVAL ports p80'
+./dbms --file vault.db --query 'LPRINT ports'
+./dbms --file vault.db --query 'LPRINTR ports'
+
+# 4. Стек (S)
+./dbms --file vault.db --query 'SPUSH layers app'
+./dbms --file vault.db --query 'SPUSH layers net'
+./dbms --file vault.db --query 'STOP layers'
+./dbms --file vault.db --query 'SPOP layers'
+./dbms --file vault.db --query 'SPRINT layers'
+
+# 5. Очередь (Q)
+./dbms --file vault.db --query 'QPUSH orders ordA'
+./dbms --file vault.db --query 'QPUSH orders ordB'
+./dbms --file vault.db --query 'QGET orders'
+./dbms --file vault.db --query 'QPOP orders'
+./dbms --file vault.db --query 'QPRINT orders'
+
+# 6. Complete Binary Tree (T)
+./dbms --file vault.db --query 'TINSERT heap 8'
+./dbms --file vault.db --query 'TINSERT heap 16'
+./dbms --file vault.db --query 'TINSERT heap 32'
+./dbms --file vault.db --query 'TINSERT heap 64'
+./dbms --file vault.db --query 'TINSERT heap 128'
+./dbms --file vault.db --query 'TFIND heap 64'
+./dbms --file vault.db --query 'TISCOMPLETE heap'
+./dbms --file vault.db --query 'TISFULL heap'
+./dbms --file vault.db --query 'TPRINT heap'
+./dbms --file vault.db --query 'TPRINTTREE heap'
