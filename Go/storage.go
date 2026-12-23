@@ -182,7 +182,7 @@ func (db *StorageEngine) ExecuteQuery(queryStr, filePath string) {
 			fmt.Println("OK")
 			modified = true
 		}
-	case "FDELB":
+	case "FDELB", "FDELBACK":
 		if fl, ok := db.flists[name]; ok && fl.DropTail() {
 			fmt.Println("OK")
 			modified = true
@@ -235,7 +235,7 @@ func (db *StorageEngine) ExecuteQuery(queryStr, filePath string) {
 			fmt.Println("OK")
 			modified = true
 		}
-	case "LDELB":
+	case "LDELB", "LDELBACK":
 		if ll, ok := db.llists[name]; ok && ll.DropTail() {
 			fmt.Println("OK")
 			modified = true

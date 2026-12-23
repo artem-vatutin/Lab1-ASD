@@ -41,18 +41,18 @@ struct CompleteBinTree {
         else curr->leftChild = fresh;
     }
 
-    bool searchKey(int k) const {
-        if (!rootNode) return false;
-        std::queue<TreeNode*> q;
-        q.push(rootNode);
+    int findDepth(int k) const {
+        if (!rootNode) return -1;
+        std::queue<std::pair<TreeNode*, int>> q;
+        q.push({rootNode, 0});
         while (!q.empty()) {
-            TreeNode* curr = q.front();
+            auto [curr, d] = q.front();
             q.pop();
-            if (curr->key == k) return true;
-            if (curr->leftChild) q.push(curr->leftChild);
-            if (curr->rightChild) q.push(curr->rightChild);
+            if (curr->key == k) return d;
+            if (curr->leftChild) q.push({curr->leftChild, d + 1});
+            if (curr->rightChild) q.push({curr->rightChild, d + 1});
         }
-        return false;
+        return -1;
     }
 
     bool verifyComplete() const {
@@ -87,6 +87,22 @@ struct CompleteBinTree {
             if (hasR) q.push(curr->rightChild);
         }
         return true;
+    }
+
+    void collectInOrder(TreeNode* node, std::ostringstream& out, bool& first) const {
+        if (!node) return;
+        collectInOrder(node->leftChild, out, first);
+        if (!first) out << " ";
+        out << node->key;
+        first = false;
+        collectInOrder(node->rightChild, out, first);
+    }
+
+    std::string dumpInOrder() const {
+        std::ostringstream out;
+        bool first = true;
+        collectInOrder(rootNode, out, first);
+        return out.str();
     }
 
     std::string dumpLevelOrder() const {

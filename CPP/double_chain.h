@@ -124,6 +124,16 @@ struct BidirectionalChain {
         return -1;
     }
 
+    std::string dumpReverse() const {
+        std::ostringstream out;
+        DNode* curr = last;
+        while (curr) {
+            if (curr != last) out << " ";
+            out << curr->payload;
+            curr = curr->prevPtr;
+        }
+        return out.str();
+    }
     std::string dump() const {
         std::ostringstream out;
         DNode* curr = first;

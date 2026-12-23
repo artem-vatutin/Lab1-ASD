@@ -95,7 +95,7 @@ void StorageEngine::executeQuery(const std::string& queryStr, const std::string&
         if (flists[name] && flists[name]->addBefore(arg1, arg2)) { std::cout << arg2 << "\n"; modified = true; }
     } else if (cmd == "FDEL") {
         if (flists[name] && flists[name]->dropHead()) { std::cout << "OK\n"; modified = true; }
-    } else if (cmd == "FDELB") {
+    } else if (cmd == "FDELB" || cmd == "FDELBACK") {
         if (flists[name] && flists[name]->dropTail()) { std::cout << "OK\n"; modified = true; }
     } else if (cmd == "FDELAFTER") {
         if (flists[name] && flists[name]->dropAfter(arg1)) { std::cout << "OK\n"; modified = true; }
@@ -104,7 +104,7 @@ void StorageEngine::executeQuery(const std::string& queryStr, const std::string&
     } else if (cmd == "FDELVAL") {
         if (flists[name] && flists[name]->dropByValue(arg1)) { std::cout << "OK\n"; modified = true; }
     } else if (cmd == "FFIND") {
-        if (flists[name]) std::cout << "Позиция: " << flists[name]->indexOf(arg1) << "\nOK\n";
+        if (flists[name]) std::cout << "Элемент найден на позиции " << flists[name]->indexOf(arg1) << "\nOK\n";
     } else if (cmd == "LPUSH") {
         if (!llists[name]) llists[name] = new BidirectionalChain();
         llists[name]->addHead(arg1);
@@ -121,7 +121,7 @@ void StorageEngine::executeQuery(const std::string& queryStr, const std::string&
         if (llists[name] && llists[name]->addBefore(arg1, arg2)) { std::cout << arg2 << "\n"; modified = true; }
     } else if (cmd == "LDEL") {
         if (llists[name] && llists[name]->dropHead()) { std::cout << "OK\n"; modified = true; }
-    } else if (cmd == "LDELB") {
+    } else if (cmd == "LDELB" || cmd == "LDELBACK") {
         if (llists[name] && llists[name]->dropTail()) { std::cout << "OK\n"; modified = true; }
     } else if (cmd == "LDELAFTER") {
         if (llists[name] && llists[name]->dropAfter(arg1)) { std::cout << "OK\n"; modified = true; }
@@ -130,7 +130,9 @@ void StorageEngine::executeQuery(const std::string& queryStr, const std::string&
     } else if (cmd == "LDELVAL") {
         if (llists[name] && llists[name]->dropByValue(arg1)) { std::cout << "OK\n"; modified = true; }
     } else if (cmd == "LFIND") {
-        if (llists[name]) std::cout << "Позиция: " << llists[name]->indexOf(arg1) << "\nOK\n";
+        if (llists[name]) std::cout << "Элемент найден на позиции " << llists[name]->indexOf(arg1) << "\nOK\n";
+    } else if (cmd == "LPRINTR") {
+        if (llists[name]) std::cout << "Lr[" << llists[name]->dumpReverse() << "]\nOK\n";
     } else if (cmd == "SPUSH") {
         if (!stacks[name]) stacks[name] = new LifoStack();
         stacks[name]->pushItem(arg1);
@@ -154,8 +156,14 @@ void StorageEngine::executeQuery(const std::string& queryStr, const std::string&
         trees[name]->insertKey(std::stoi(arg1));
         std::cout << arg1 << "\n";
         modified = true;
-    } else if (cmd == "ISMEMBER" || cmd == "TFIND") {
-        if (trees[name]) std::cout << (trees[name]->searchKey(std::stoi(arg1)) ? "TRUE" : "FALSE") << "\n";
+    } else if (cmd == "TFIND") {
+        if (trees[name]) {
+            int d = trees[name]->findDepth(std::stoi(arg1));
+            if (d >= 0) std::cout << "Элемент найден на глубине " << d << "\nOK\n";
+            else std::cout << "Не найдено\n";
+        }
+    } else if (cmd == "ISMEMBER") {
+        if (trees[name]) std::cout << (trees[name]->findDepth(std::stoi(arg1)) >= 0 ? "TRUE" : "FALSE") << "\n";
     } else if (cmd == "TISCOMPLETE") {
         if (trees[name]) std::cout << (trees[name]->verifyComplete() ? "TRUE" : "FALSE") << "\n";
     } else if (cmd == "TISFULL") {
@@ -168,7 +176,7 @@ void StorageEngine::executeQuery(const std::string& queryStr, const std::string&
         else if (llists.count(name)) std::cout << "L[" << llists[name]->dump() << "]\nOK\n";
         else if (stacks.count(name)) std::cout << "S[" << stacks[name]->dump() << "]\nOK\n";
         else if (queues.count(name)) std::cout << "Q[" << queues[name]->dump() << "]\nOK\n";
-        else if (trees.count(name)) std::cout << "T[" << trees[name]->dumpLevelOrder() << "]\nOK\n";
+        else if (trees.count(name)) std::cout << "T[" << trees[name]->dumpInOrder() << "]\nOK\n";
     }
 
     if (modified) saveToFile(filePath);
